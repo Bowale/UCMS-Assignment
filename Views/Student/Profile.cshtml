@@ -1,0 +1,28 @@
+@model StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<h1>Student Profile</h1>
+
+<p><strong>Name:</strong> @Model.Student.FullName</p>
+<p><strong>Student Number:</strong> @Model.Student.StudentNumber</p>
+<p><strong>Program:</strong> @Model.Student.ProgramName</p>
+<p><strong>Semester:</strong> @Model.Student.Semester</p>
+<p><strong>Email:</strong> @Model.Student.EmailAddress</p>
+
+<h3>Registered Courses</h3>
+
+<ul>
+    @foreach (var course in Model.RegisteredCourses)
+    {
+        <li>@course.Code - @course.Title</li>
+    }
+</ul>
+
+<a asp-action="Registration" class="btn btn-primary">Register Course</a>

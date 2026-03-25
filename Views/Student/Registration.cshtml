@@ -1,0 +1,29 @@
+@model RegistrationViewModel
+@{
+    ViewData["Title"] = "Course Registration";
+}
+
+<h1>Course Registration</h1>
+
+<p><strong>Student:</strong> @Model.Student.FullName</p>
+
+@if (Model.AvailableCourses.Count == 0)
+{
+    <p>No course available.</p>
+}
+else
+{
+    <form asp-action="Registration" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label for="courseId" class="form-label">Select Course</label>
+            <select id="courseId" name="courseId" class="form-select">
+                @foreach (var course in Model.AvailableCourses)
+                {
+                    <option value="@course.Id">@course.Code - @course.Title</option>
+                }
+            </select>
+        </div>
+        <input type="submit" value="Register" class="btn btn-primary" />
+    </form>
+}

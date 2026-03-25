@@ -1,0 +1,38 @@
+@model IReadOnlyList<Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Course List</h1>
+<p>This page uses the action filter.</p>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Code</th>
+        <th>Title</th>
+        <th>Instructor</th>
+        <th>Credits</th>
+        <th>Action</th>
+    </tr>
+    @foreach (var course in Model)
+    {
+        <tr>
+            <td>@course.Code</td>
+            <td>@course.Title</td>
+            <td>@course.Instructor</td>
+            <td>@course.Credits</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@course.Id" class="btn btn-primary btn-sm">Details</a>
+                <form asp-action="Delete" asp-route-id="@course.Id" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

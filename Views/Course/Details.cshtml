@@ -1,0 +1,35 @@
+@model Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h1>Course Details</h1>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Code</th>
+        <td>@Model.Code</td>
+    </tr>
+    <tr>
+        <th>Title</th>
+        <td>@Model.Title</td>
+    </tr>
+    <tr>
+        <th>Instructor</th>
+        <td>@Model.Instructor</td>
+    </tr>
+    <tr>
+        <th>Credits</th>
+        <td>@Model.Credits</td>
+    </tr>
+    <tr>
+        <th>Students</th>
+        <td>@Model.EnrolledStudents</td>
+    </tr>
+    <tr>
+        <th>Description</th>
+        <td>@Model.Description</td>
+    </tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>
